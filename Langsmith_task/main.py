@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 llm = ChatGroq(
-    model="llama-3.1-8b-instant",   # fast & free on Groq
+    model="llama-3.1-8b-instant",   
     temperature=0
 )
 
@@ -43,18 +43,18 @@ def main():
         if not user:
             continue
         if user.lower() == "quit":
-            print("Goodbye! 👋")
+            print("Goodbye!")
             break
         if user.lower() == "reset":
             conversation_history.clear()
-            print("🔄 Conversation reset.\n")
+            print(" Conversation reset.\n")
             continue
 
         try:
             reply = chat(user)
             print(f"Bot: {reply}\n")
         except Exception as e:
-            print(f"⚠️  Error: {e}\n")
+            print(f"  Error: {e}\n")
 
 
 if __name__ == "__main__":
